@@ -31,10 +31,10 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(self.problems(), [])
 
     def test_rejects_length_out_of_range(self):
-        self.assertEqual(len(self.problems(content=summary_text(1799))), 1)
-        self.assertEqual(self.problems(content=summary_text(1800)), [])
-        self.assertEqual(self.problems(content=summary_text(3000)), [])
-        self.assertEqual(len(self.problems(content=summary_text(3001))), 1)
+        self.assertEqual(len(self.problems(content=summary_text(3599))), 1)
+        self.assertEqual(self.problems(content=summary_text(3600)), [])
+        self.assertEqual(self.problems(content=summary_text(6000)), [])
+        self.assertEqual(len(self.problems(content=summary_text(6001))), 1)
 
     def test_rejects_missing_heading(self):
         content = summary_text().replace("【概要】", "概要　　")
@@ -42,7 +42,7 @@ class ValidateTest(unittest.TestCase):
 
     def test_rejects_headings_out_of_order(self):
         content = summary_text().replace("【一言でいうと】", "＠").replace("【概要】", "【一言でいうと】").replace("＠", "【概要】")
-        self.assertEqual(len(content), 2000)
+        self.assertEqual(len(content), 4000)
         self.assertEqual(self.problems(content=content), ["3 つの見出しがそろっていない"])
 
     def test_rejects_too_few_sources(self):

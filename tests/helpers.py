@@ -39,7 +39,7 @@ def deck_page(published: date) -> str:
     )
 
 
-def summary_text(chars: int = 2000) -> str:
+def summary_text(chars: int = 4000) -> str:
     head = "【一言でいうと】\n核心。\n\n【主要な論点】\n・論点\n\n【概要】\n■ 見出し\n"
     return head + "あ" * (chars - len(head))
 

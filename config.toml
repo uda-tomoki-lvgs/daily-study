@@ -32,5 +32,5 @@ refill_threshold = 20
 min_sources = 4
 min_domains = 3
 # 要約の文字数の許容範囲
-min_chars = 1800
-max_chars = 3000
+min_chars = 3600
+max_chars = 6000

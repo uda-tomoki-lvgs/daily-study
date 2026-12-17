@@ -32,8 +32,8 @@ class BookConfig:
     stock_size: int = 3
     min_sources: int = 4
     min_domains: int = 3
-    min_chars: int = 1800
-    max_chars: int = 3000
+    min_chars: int = 3600
+    max_chars: int = 6000
 
 
 @dataclass(frozen=True)
