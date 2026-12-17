@@ -1,0 +1,36 @@
+# 起動してよい時刻の下限。launchd の起動時刻（launchd/ の plist）と合わせる
+start_time = "08:50"
+# Slack に POST を送る時刻
+post_time = "09:00:30"
+# この時刻を過ぎて Mac を開いた日は投稿しない
+late_post_deadline = "12:00"
+
+[slides]
+# SpeakerDeck の言語フィルタ。空文字にすると全言語
+lang = "ja"
+# これ未満の閲覧数のスライドを採用したときにログへ記録する
+notable_views = 100
+# 投稿からこの日数以内のスライドを対象にする
+recent_days = 30
+# 一覧を何ページ目まで見るか
+max_pages = 10
+# 投稿日を確認するために個別ページを取得する 1 日の上限
+max_deck_fetches = 20
+# 同じ投稿者のスライドを 1 日 1 件までにする
+one_per_author = true
+
+[book]
+model = "claude-fable-5-2"
+claude_path = "~/.local/bin/claude"
+# 要約 1 冊の生成を打ち切るまでの秒数
+timeout_seconds = 900
+# 事前に用意しておく要約の冊数
+stock_size = 3
+# 候補プールの未使用がこの冊数を下回ったら通知する
+refill_threshold = 20
+# 要約 1 件に必要な、実在を確認できたソースの件数とドメイン数
+min_sources = 4
+min_domains = 3
+# 要約の文字数の許容範囲
+min_chars = 1800
+max_chars = 3000

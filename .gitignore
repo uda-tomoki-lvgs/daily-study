@@ -1,0 +1,10 @@
+.env
+logs/
+data/books.json
+data/history.json
+data/deck_cache.json
+data/queue/
+data/summaries/
+data/.lock
+__pycache__/
+*.tmp
